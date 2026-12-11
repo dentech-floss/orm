@@ -107,8 +107,9 @@ func NewSQLiteOrm(config *OrmConfig) *Orm {
 
 func newOrm(db *gorm.DB, config *OrmConfig) *Orm {
 
-	// instrument GORM for tracing
-	if err := db.Use(otelgorm.NewPlugin()); err != nil {
+	// Instrument GORM for tracing. Query values are replaced with '?' to keep personal
+	// data out of traces.
+	if err := db.Use(otelgorm.NewPlugin(otelgorm.WithoutQueryVariables())); err != nil {
 		panic(err)
 	}
 
