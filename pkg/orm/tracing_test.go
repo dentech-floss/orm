@@ -60,16 +60,16 @@ func TestQueryVariablesOmittedFromTraces(t *testing.T) {
 	var querySpans int
 	for _, s := range spans {
 		for _, attr := range s.Attributes {
-			if string(attr.Key) == "db.statement" {
+			if string(attr.Key) == "db.query.text" {
 				stmt := attr.Value.AsString()
 
 				if strings.Contains(stmt, fakePIN) {
-					t.Errorf("span %q contains query variable %q in db.statement: %s", s.Name, fakePIN, stmt)
+					t.Errorf("span %q contains query variable %q in db.query.text: %s", s.Name, fakePIN, stmt)
 				}
 				if s.Parent.SpanID() == span.SpanContext().SpanID() {
 					querySpans++
 					if !strings.Contains(stmt, "?") {
-						t.Errorf("span %q db.statement does not contain '?' placeholder: %s", s.Name, stmt)
+						t.Errorf("span %q db.query.text does not contain '?' placeholder: %s", s.Name, stmt)
 					}
 				}
 			}

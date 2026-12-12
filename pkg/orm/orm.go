@@ -107,8 +107,9 @@ func NewSQLiteOrm(config *OrmConfig) *Orm {
 
 func newOrm(db *gorm.DB, config *OrmConfig) *Orm {
 
-	// Instrument GORM for tracing. Query values are replaced with '?' to keep personal
-	// data out of traces.
+	// Instrument GORM for tracing. Bound query values are replaced with '?' in the
+	// db.query.text span attribute. Values written directly into the SQL text and
+	// database error messages recorded on the span are not masked.
 	if err := db.Use(otelgorm.NewPlugin(otelgorm.WithoutQueryVariables())); err != nil {
 		panic(err)
 	}
