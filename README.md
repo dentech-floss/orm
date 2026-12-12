@@ -4,7 +4,7 @@ For Object Relational Mappings we use [GORM](https://gorm.io/index.html) which i
 
 For performance reasons, the underlying connection pool is preconfigured in accordance to this great read: [Configuring sql.DB for Better Performance](https://www.alexedwards.net/blog/configuring-sqldb), so there should be no need for any custom configuration (all though it is possible).
 
-Opentelemetry instrumentation is also configured via the [otelgorm](https://github.com/uptrace/opentelemetry-go-extra/tree/main/otelgorm) plugin which records database queries and reports metrics for the current span. In order for the Opentelemetry plugin to work, it is vital that "WithContext(ctx)" is used!!! See the example below.
+Opentelemetry instrumentation is also configured via the [otelgorm](https://github.com/uptrace/opentelemetry-go-extra/tree/main/otelgorm) plugin which records database queries and reports metrics for the current span. Bound query values are not recorded in the `db.query.text` span attribute (they are replaced with `?`). Values written directly into the SQL text (for example literals in `Raw(...)`) and database error messages, which the plugin records on the span, are not masked. In order for the Opentelemetry plugin to work, it is vital that "WithContext(ctx)" is used!!! See the example below.
 
 Do also check out the [dentech-floss/pagination](https://github.com/dentech-floss/pagination) lib which goes hand in hand with this lib.
 
@@ -19,7 +19,7 @@ Unix socket connections (`OnGCP`) ignore this setting.
 ## Install
 
 ```
-go get github.com/dentech-floss/orm@v0.1.13
+go get github.com/dentech-floss/orm@v0.1.14
 ```
 
 ## Usage
