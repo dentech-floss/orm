@@ -19,7 +19,7 @@ Unix socket connections (`OnGCP`) ignore this setting.
 ## Install
 
 ```
-go get github.com/dentech-floss/orm@v0.1.14
+go get github.com/dentech-floss/orm@v0.1.13
 ```
 
 ## Usage
