@@ -4,7 +4,7 @@ go 1.26.0
 
 require (
 	github.com/go-gormigrate/gormigrate/v2 v2.1.7
-	github.com/go-sql-driver/mysql v1.9.3
+	github.com/go-sql-driver/mysql v1.11.0
 	github.com/uptrace/opentelemetry-go-extra/otelgorm v0.4.0
 	go.opentelemetry.io/otel v1.47.0
 	go.opentelemetry.io/otel/sdk v1.47.0
